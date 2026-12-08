@@ -1,0 +1,14 @@
+ONLINE ENROLLMENT PROFILE UPDATE
+
+1. Back up your existing db.sqlite3.
+2. Copy the supplied main files into your existing Django project's main folder.
+3. Keep config/settings.py and config/urls.py. Ensure config/urls.py includes:
+   path("", include("main.urls"))
+4. In the project folder run:
+   python manage.py makemigrations
+   python manage.py migrate
+   python manage.py runserver
+5. Open http://127.0.0.1:8000/
+6. Use http://127.0.0.1:8000/admin/ to edit each student's added profile details.
+
+The added fields are optional, preserving existing student rows. Back up the PythonAnywhere database before applying migrations there. Use fictional data for class demonstrations.

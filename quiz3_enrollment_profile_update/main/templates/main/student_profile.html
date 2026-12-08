@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Student Profile</title>
+<style>
+body{font-family:Arial;background:#f1f5f9;margin:0;color:#243047}header{background:#173d68;color:white;padding:24px;text-align:center}
+main{max-width:850px;margin:25px auto;padding:0 16px}.card{background:white;padding:22px;margin:16px 0;border-radius:10px}
+h3{color:#173d68;border-bottom:1px solid #ddd;padding-bottom:10px}.info{padding:7px 0}
+label{font-weight:bold;color:#555}.back{color:#1761a0;text-decoration:none;font-weight:bold}
+</style></head><body><header><h1>STUDENT PROFILE</h1><p>Online Enrollment System</p></header><main>
+<a class="back" href="{% url 'student_list' %}">← Back to Student List</a>
+<div class="card"><h2>{{ student.first_name }} {{ student.last_name }}</h2>
+<p><label>Student Number:</label> {{ student.student_number|default:"Not provided" }}</p>
+<p><label>Status:</label> {{ student.enrollment_status }}</p></div>
+<div class="card"><h3>PERSONAL INFORMATION</h3>
+<div class="info"><label>First Name:</label> {{ student.first_name }}</div>
+<div class="info"><label>Last Name:</label> {{ student.last_name }}</div>
+<div class="info"><label>Date of Birth:</label> {{ student.date_of_birth|default:"Not provided" }}</div>
+<div class="info"><label>Gender:</label> {{ student.gender|default:"Not provided" }}</div>
+<div class="info"><label>Email:</label> {{ student.email }}</div>
+<div class="info"><label>Contact Number:</label> {{ student.phone_number|default:"Not provided" }}</div>
+<div class="info"><label>Address:</label> {{ student.address|default:"Not provided" }}</div></div>
+<div class="card"><h3>BACKGROUND INFORMATION</h3>
+<div class="info"><label>Previous School:</label> {{ student.previous_school|default:"Not provided" }}</div>
+<div class="info"><label>Parent/Guardian:</label> {{ student.guardian_name|default:"Not provided" }}</div>
+<div class="info"><label>Guardian Contact:</label> {{ student.guardian_contact|default:"Not provided" }}</div></div>
+<div class="card"><h3>ENROLLMENT INFORMATION</h3>
+<div class="info"><label>Course:</label> {{ student.course }}</div>
+<div class="info"><label>Year Level:</label> {{ student.year_level }}</div>
+<div class="info"><label>Academic Year:</label> {{ student.academic_year|default:"Not provided" }}</div>
+<div class="info"><label>Enrollment Status:</label> {{ student.enrollment_status }}</div></div>
+</main></body></html>
